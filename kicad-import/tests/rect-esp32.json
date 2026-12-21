@@ -1,0 +1,14 @@
+{
+  "entry": "import",
+  "file": "rect-esp32.kicad_pcb",
+  "expect": {
+    "reply": {
+      "bodies": 3
+    },
+    "model": {
+      "total": {
+        "open_bodies_skipped": 0
+      }
+    }
+  }
+}

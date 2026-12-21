@@ -1,0 +1,7 @@
+{
+  "entry": "import",
+  "file": "error-invalid-sexpr.kicad_pcb",
+  "expect": {
+    "error": "invalid_input"
+  }
+}

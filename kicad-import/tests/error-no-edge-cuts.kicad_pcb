@@ -1,0 +1,12 @@
+(kicad_pcb
+  (version 20240108)
+  (generator "pcbnew")
+  (general
+    (thickness 1.6)
+  )
+  (layers
+    (0 "F.Cu" signal)
+    (44 "Edge.Cuts" user)
+  )
+  (gr_line (start 0 0) (end 40 0) (layer "F.SilkS"))
+)

@@ -1,0 +1,18 @@
+{
+  "entry": "import",
+  "file": "connectors-only.kicad_pcb",
+  "params": {
+    "components": "connectors",
+    "origin": "center"
+  },
+  "expect": {
+    "reply": {
+      "bodies": 2
+    },
+    "model": {
+      "total": {
+        "open_bodies_skipped": 0
+      }
+    }
+  }
+}

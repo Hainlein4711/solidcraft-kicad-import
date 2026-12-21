@@ -1,0 +1,17 @@
+{
+  "entry": "import",
+  "file": "rounded-arcs.kicad_pcb",
+  "params": {
+    "board_color": "black"
+  },
+  "expect": {
+    "reply": {
+      "bodies": 2
+    },
+    "model": {
+      "total": {
+        "open_bodies_skipped": 0
+      }
+    }
+  }
+}

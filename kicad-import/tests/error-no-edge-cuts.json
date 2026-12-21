@@ -1,0 +1,7 @@
+{
+  "entry": "import",
+  "file": "error-no-edge-cuts.kicad_pcb",
+  "expect": {
+    "error": "unsupported"
+  }
+}

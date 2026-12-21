@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "kicad-import",
+  "name": "KiCad PCB Importer",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Open .kicad_pcb files directly in SolidCraft: Edge.Cuts board outline (lines, arcs, circles), mounting & pad drill holes, and 3D component keep-outs.",
+  "description": "README.md",
+  "category": "importers",
+  "tags": [
+    "kicad",
+    "pcb",
+    "electronics",
+    "importer",
+    "enclosure",
+    "3d-printing",
+    "cad"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "kicad-import-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/esp32-board.png",
+      "role": "image"
+    },
+    {
+      "path": "images/rounded-arcs.png",
+      "role": "image"
+    }
+  ]
+}

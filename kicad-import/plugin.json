@@ -1,0 +1,118 @@
+{
+  "id": "kicad-import",
+  "name": "KiCad PCB Importer",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Import KiCad .kicad_pcb files as parametric SolidCraft designs: Edge.Cuts board outline (lines, arcs, circles), mounting and through-hole drills, and 3D component keep-outs.",
+  "capabilities": ["formats@0.2"],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-kicad-import"
+  },
+  "runtime": {
+    "module": "kicad-import.wasm",
+    "commands": [],
+    "entries": [
+      {
+        "name": "import",
+        "kind": "importer",
+        "extensions": ["kicad_pcb"],
+        "label": "KiCad PCB",
+        "input_schema": {
+          "type": "object",
+          "title": "Import KiCad PCB (.kicad_pcb)",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/kicad-import.svg",
+          "properties": {
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness (0 = from file / 1.6)",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 20.0,
+              "x-solidcraft-section": "Board & origin"
+            },
+            "origin": {
+              "type": "string",
+              "title": "Board origin",
+              "default": "bottom-left",
+              "oneOf": [
+                { "const": "bottom-left", "title": "Bottom-left corner at (0, 0, 0)" },
+                { "const": "center", "title": "Board center at (0, 0, 0)" },
+                { "const": "kicad", "title": "KiCad coordinates (Y-up)" }
+              ]
+            },
+            "board_color": {
+              "type": "string",
+              "title": "Solder mask color",
+              "default": "green",
+              "oneOf": [
+                { "const": "green", "title": "Green" },
+                { "const": "black", "title": "Matte Black" },
+                { "const": "blue", "title": "Blue" },
+                { "const": "red", "title": "Red" },
+                { "const": "white", "title": "White" },
+                { "const": "purple", "title": "Purple" }
+              ]
+            },
+            "holes": {
+              "type": "string",
+              "title": "Drill holes",
+              "default": "mounting",
+              "x-solidcraft-section": "Holes & components",
+              "oneOf": [
+                { "const": "mounting", "title": "Mounting & large holes (NPTH + >= min diameter)" },
+                { "const": "npth", "title": "Non-plated mounting holes only (NPTH)" },
+                { "const": "all", "title": "All through-hole drills (>= 0.4 mm)" },
+                { "const": "none", "title": "None" }
+              ]
+            },
+            "min_hole_diameter": {
+              "type": "number",
+              "title": "Min mounting hole diameter",
+              "unit": "mm",
+              "default": 1.8,
+              "minimum": 0.4,
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": { "field": "holes", "eq": "mounting" }
+            },
+            "components": {
+              "type": "string",
+              "title": "3D component keep-outs",
+              "default": "courtyards",
+              "oneOf": [
+                { "const": "courtyards", "title": "All footprints (courtyard / fab bounds)" },
+                { "const": "connectors", "title": "Connectors, headers & switches only" },
+                { "const": "none", "title": "Board only (no components)" }
+              ]
+            },
+            "default_component_height": {
+              "type": "number",
+              "title": "Default component height",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 0.5,
+              "maximum": 80.0,
+              "x-solidcraft-visible-when": { "field": "components", "in": ["courtyards", "connectors"] }
+            },
+            "keepout_clearance": {
+              "type": "number",
+              "title": "Keep-out XY clearance",
+              "unit": "mm",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 5.0,
+              "x-solidcraft-visible-when": { "field": "components", "in": ["courtyards", "connectors"] }
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 10000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000
+    }
+  }
+}

@@ -1,0 +1,4 @@
+crate/target/
+kicad-import/kicad-import.wasm
+kicad-import.zip
+out/

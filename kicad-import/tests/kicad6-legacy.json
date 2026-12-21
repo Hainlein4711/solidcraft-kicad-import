@@ -1,0 +1,18 @@
+{
+  "entry": "import",
+  "file": "kicad6-legacy.kicad_pcb",
+  "params": {
+    "holes": "none",
+    "components": "none"
+  },
+  "expect": {
+    "reply": {
+      "bodies": 1
+    },
+    "model": {
+      "total": {
+        "volume_mm3": 1920
+      }
+    }
+  }
+}
