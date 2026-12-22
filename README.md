@@ -38,6 +38,10 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 Found a `.kicad_pcb` construct that didn't import cleanly? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/kicad-import) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-kicad-import/issues). Every comment is read and answered.
 
+## In SolidCraft
+
+![KiCad PCB Importer in SolidCraft](images/in-app.png)
+
 ## Build & Test
 
 ```sh
