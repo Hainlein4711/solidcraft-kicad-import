@@ -1,7 +1,7 @@
 {
   "id": "kicad-import",
   "name": "KiCad PCB Importer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Import KiCad .kicad_pcb files as parametric SolidCraft designs: Edge.Cuts board outline (lines, arcs, circles), mounting and through-hole drills, and 3D component keep-outs.",
   "capabilities": ["formats@0.2"],
