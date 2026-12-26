@@ -7,6 +7,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/kicad_import.wasm -o kicad-import/kicad-import.wasm
 "$CLI" plugin check kicad-import
 "$CLI" plugin test kicad-import --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs kicad-import
 rm -f kicad-import.zip
 (cd kicad-import && zip -rq ../kicad-import.zip plugin.json kicad-import.wasm icons)
 echo "done: kicad-import.zip"
