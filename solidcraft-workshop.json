@@ -3,7 +3,7 @@
   "id": "kicad-import",
   "name": "KiCad PCB Importer",
   "kind": "plugin",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Open a KiCad board (.kicad_pcb) in SolidCraft and design the case around it: board outline, mounting and drill holes, and 3D keep-outs for the components.",
@@ -22,7 +22,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "kicad-import-0.1.2.zip",
+      "asset": "kicad-import-1.0.0.zip",
       "role": "package"
     },
     {
